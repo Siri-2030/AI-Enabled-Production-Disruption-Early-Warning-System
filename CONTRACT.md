@@ -1,55 +1,15 @@
 # ShiftWatch contract
-
-## How to push your work
-
-Repository: https://github.com/Siri-2030/TCS-Hackthon_AI
-
-The lead adds each member under Settings > Collaborators. Accept the invite before you push.
-
-| Who | Branch | Folders |
-| --- | --- | --- |
-| Member 2 | `m2-ml` | `ml/` |
-| Member 3 | `m3-api` | `api/` |
-| Member 4 | `m4-web` | `web/` |
-| Member 5 (lead) | `m5-integration` | `data/`, `ai/`, `deploy/` |
-
-First time (replace `m3-api` and `api` with yours):
-
-```
-git clone https://github.com/Siri-2030/TCS-Hackthon_AI.git
-cd TCS-Hackthon_AI
-git checkout -b m3-api
-# copy your folder into this directory
-git add api
-git commit -m "api: first version"
-git push -u origin m3-api
-```
-
-After that, every 20 minutes:
-
-```
-git add api
-git commit -m "api: what changed"
-git pull --no-rebase --no-edit origin main
-git push
-```
-
-- Do not push to `main`. The lead merges your branch into `main`.
-- Edit only your folders. Never commit API keys or `.env`.
-- GitHub does not accept your account password on push. Sign in through the browser prompt or use a personal access token.
-- Tell the lead after your first push.
-
 ## Stack and ownership
 
 Python 3.12, FastAPI, SQLite (escalations), scikit-learn, plain HTML and JavaScript served by the same app.
 
 ```
-data/    Member 5   get_lines() -> [Line], get_history()
-ml/      Member 2   predict(values), metrics(), level(p), train()
-api/     Member 3   app in api/main.py, serves web/     run: uvicorn api.main:app
-web/     Member 4   index.html, app.js, styles.css
-ai/      Member 5   explain(line, risk, role) -> text
-deploy/  Member 5   Dockerfile, tests, README, requirements.txt
+data/      get_lines() -> [Line], get_history()
+ml/        predict(values), metrics(), level(p), train()
+api/       app in api/main.py, serves web/     run: uvicorn api.main:app
+web/       index.html, app.js, styles.css
+ai/        explain(line, risk, role) -> text
+deploy/    Dockerfile, tests, README, requirements.txt
 ```
 
 ## Data
